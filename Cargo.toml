@@ -6,7 +6,6 @@ rust-version = "1.91"
 description = "MCP server for Traditional Chinese (zh-TW) text linting and normalization"
 license = "MIT"
 repository = "https://github.com/sysprog21/zhtw-mcp"
-homepage = "https://github.com/sysprog21/zhtw-mcp"
 categories = ["command-line-utilities", "text-processing", "internationalization"]
 keywords = ["mcp", "chinese", "linting", "traditional-chinese", "zh-tw"]
 readme = "README.md"

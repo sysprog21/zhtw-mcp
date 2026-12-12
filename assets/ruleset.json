@@ -182,6 +182,14 @@
       "english": "triode"
     },
     {
+      "from": "上升沿觸發",
+      "to": ["上緣觸發", "正緣觸發"],
+      "type": "cross_strait",
+      "context": "@domain 硬體",
+      "english": "rising edge trigger",
+      "source": "cn_edge_trigger"
+    },
+    {
       "from": "上網本",
       "to": ["小筆電"],
       "type": "cross_strait",
@@ -239,6 +247,14 @@
       "type": "cross_strait",
       "context": "@domain IT",
       "english": "download file"
+    },
+    {
+      "from": "下降沿觸發",
+      "to": ["下緣觸發", "負緣觸發"],
+      "type": "cross_strait",
+      "context": "@domain 硬體",
+      "english": "falling edge trigger",
+      "source": "cn_edge_trigger"
     },
     {
       "from": "不可否認",
@@ -13342,6 +13358,14 @@
       "type": "cross_strait",
       "context": "@domain 日常",
       "english": "condom"
+    },
+    {
+      "from": "邊沿觸發",
+      "to": ["邊緣觸發"],
+      "type": "cross_strait",
+      "context": "@domain 硬體",
+      "english": "edge trigger",
+      "source": "cn_edge_trigger"
     },
     {
       "from": "邊緣統計量",

@@ -1155,6 +1155,30 @@
           "rule_type": "cross_strait"
         }
       ]
+    },
+    {
+      "id": "cn_edge_trigger",
+      "repeat": 1,
+      "input": "這顆 MCU 支援上升沿觸發與下降沿觸發，也能設定為邊沿觸發",
+      "scan_text": "這顆 MCU 支援上升沿觸發與下降沿觸發，也能設定為邊沿觸發",
+      "expected_fixed": "這顆 MCU 支援上緣觸發與下緣觸發，也能設定為邊緣觸發",
+      "expected_issues": [
+        {
+          "found": "邊沿觸發",
+          "replace": "邊緣觸發",
+          "rule_type": "cross_strait"
+        },
+        {
+          "found": "上升沿",
+          "replace": "上緣",
+          "rule_type": "cross_strait"
+        },
+        {
+          "found": "下降沿",
+          "replace": "下緣",
+          "rule_type": "cross_strait"
+        }
+      ]
     }
   ]
 }

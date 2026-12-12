@@ -1054,6 +1054,31 @@ fn assert_flags(text: &str, found: &str, suggestion: &str) {
     );
 }
 
+/// Assert that scanning text flags found exactly once once and offers the
+/// complete suggestion list.
+fn assert_flags_all(text: &str, found: &str, suggestions: &[&str]) {
+    let issues = shared_scanner().scan(text).issues;
+    let hits: Vec<_> = issues.iter().filter(|i| i.found == found).collect();
+    assert_eq!(
+        hits.len(),
+        1,
+        "{} must be flagged exactly once in {:?}, got {:?}",
+        found,
+        text,
+        issues
+    );
+
+    let actual: Vec<&str> = hits[0].suggestions.iter().map(String::as_str).collect();
+    assert_eq!(
+        actual.as_slice(),
+        suggestions,
+        "{} should offer every suggestion {:?}, got {:?}",
+        found,
+        suggestions,
+        hits[0].suggestions
+    );
+}
+
 /// Assert that scanning text does not flag found.
 fn assert_clean(text: &str, found: &str) {
     let issues = shared_scanner().scan(text).issues;
@@ -1217,6 +1242,28 @@ fn signal_and_ui_terms() {
     assert_flags("從下拉框選擇縣市", "下拉框", "下拉式選單");
     assert_flags("外掛的生命周期由主程式管理", "生命周期", "生命週期");
     assert_clean("鼓噪聲響持續了整個下午", "噪聲");
+    assert_flags_all(
+        "這顆 MCU 會偵測訊號是否產生上升沿觸發",
+        "上升沿",
+        &["上緣", "正緣"],
+    );
+    assert_flags_all(
+        "這顆 MCU 會偵測訊號是否產生下降沿觸發",
+        "下降沿",
+        &["下緣", "負緣"],
+    );
+    assert_flags(
+        "這顆 MCU 會偵測訊號是否產生邊沿觸發",
+        "邊沿觸發",
+        "邊緣觸發",
+    );
+    assert_clean("訊號在上緣觸發時鎖存資料", "上緣觸發");
+    assert_clean("訊號在正緣觸發時鎖存資料", "正緣觸發");
+    assert_clean("MCU 在訊號下緣觸發時會執行中斷處理程式", "下緣觸發");
+    assert_clean("MCU 在訊號負緣觸發時會執行中斷處理程式", "負緣觸發");
+    assert_clean("只要訊號產生邊緣觸發時，MCU 就會執行必要工作", "邊緣觸發");
+    assert_clean("水位持續上升沿著河道蔓延", "上升沿");
+    assert_clean("飛機下降沿著跑道滑行", "下降沿");
 }
 
 #[test]

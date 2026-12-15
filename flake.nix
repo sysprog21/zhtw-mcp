@@ -81,9 +81,12 @@
             };
 
             nativeBuildInputs = [
+              final.pkg-config
               final.python3
               final.rustToolchain
             ];
+
+            buildInputs = [ final.aws-lc ];
 
             preBuild = ''
               mkdir -p ${dictDir}

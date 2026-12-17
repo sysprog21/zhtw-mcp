@@ -121,6 +121,41 @@ fn run(cli: Cli) -> Result<()> {
             run_lint(*lint, overrides_path, config_path, packs_dir, active_packs)
         }
 
+        // Interactive session: the same store and profile resolution lint
+        // uses, so a sentence checked here gets the answer the batch would
+        // give it in this project.
+        Command::Repl(repl) => {
+            let cwd = std::env::current_dir().unwrap_or_default();
+            let project_cfg = match &config_path {
+                Some(p) => Some(zhtw_mcp::config::ProjectConfig::from_file(p)?),
+                None => zhtw_mcp::config::ProjectConfig::discover(&cwd)?,
+            };
+            let cfg_ref = project_cfg.as_ref();
+            let overrides_path = overrides_path
+                .or_else(|| cfg_ref.and_then(|c| c.overrides.as_ref().map(PathBuf::from)))
+                .unwrap_or_else(zhtw_mcp::rules::store::default_overrides_path);
+            let profile_name = repl
+                .profile
+                .as_deref()
+                .or_else(|| cfg_ref.and_then(|c| c.profile.as_deref()));
+            let profile = match profile_name {
+                None => zhtw_mcp::rules::ruleset::Profile::Base,
+                Some(s) => {
+                    zhtw_mcp::rules::ruleset::Profile::from_str_strict(s).ok_or_else(|| {
+                        anyhow::anyhow!("unknown profile: {s} (expected 'base' or 'strict')")
+                    })?
+                }
+            };
+            let mut active_packs = active_packs;
+            union_config_list(&mut active_packs, cfg_ref.and_then(|c| c.packs.as_ref()));
+            cli::repl::run_repl(&cli::repl::ReplParams {
+                profile,
+                overrides_path: &overrides_path,
+                packs_dir: &packs_dir,
+                active_packs: &active_packs,
+            })
+        }
+
         Command::Server => {
             // Server mode: open the stores, then run MCP over stdio.
             //

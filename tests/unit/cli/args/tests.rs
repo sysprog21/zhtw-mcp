@@ -626,6 +626,7 @@ fn every_subcommand_row_reaches_the_command_it_names() {
     for (name, topic) in SUBCOMMAND_TOPICS {
         let argv = match name {
             "lint" => vec![name, "a.md"],
+            "repl" => vec![name],
             "convert" => vec![name],
             "setup" => vec![name, "cursor"],
             "pack" => vec![name, "list"],
@@ -635,6 +636,7 @@ fn every_subcommand_row_reaches_the_command_it_names() {
         };
         let reached = match parse(&argv).expect("should parse").command {
             Command::Lint(_) => HelpTopic::Lint,
+            Command::Repl(_) => HelpTopic::Repl,
             Command::Convert(_) => HelpTopic::Convert,
             Command::Setup(_) => HelpTopic::Setup,
             Command::Pack { .. } => HelpTopic::Pack,

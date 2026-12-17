@@ -32,6 +32,7 @@ pub(crate) struct Cli {
 pub(crate) enum Command {
     Server,
     Lint(Box<LintArgs>),
+    Repl(ReplArgs),
     Convert(ConvertArgs),
     Setup(String),
     Pack { cmd: String, arg: Option<String> },
@@ -56,6 +57,7 @@ pub(crate) enum Command {
 pub(crate) enum HelpTopic {
     Global,
     Lint,
+    Repl,
     Convert,
     Setup,
     Pack,
@@ -68,6 +70,7 @@ pub(crate) fn help_text(topic: HelpTopic) -> &'static str {
     match topic {
         HelpTopic::Global => help::GLOBAL,
         HelpTopic::Lint => help::LINT,
+        HelpTopic::Repl => help::REPL,
         HelpTopic::Convert => help::CONVERT,
         HelpTopic::Setup => help::SETUP,
         HelpTopic::Pack => help::PACK,
@@ -153,6 +156,14 @@ impl Default for LintArgs {
     }
 }
 
+/// Flags accepted after the `repl` subcommand.  The profile is the one knob
+/// a sentence-at-a-time session needs; the rest of the lint flag surface
+/// tunes batch gates and reports that an interactive answer has no use for.
+#[derive(Default)]
+pub(crate) struct ReplArgs {
+    pub(crate) profile: Option<String>,
+}
+
 #[derive(Default)]
 pub(crate) struct ConvertArgs {
     pub(crate) files: Vec<String>,
@@ -225,8 +236,9 @@ fn claim(current: &Command, name: &str) -> Result<()> {
 /// Subcommand name to help topic.  The `--help` check reads this table once at
 /// the top of the parse loop; adding a row is the whole of wiring help up for a
 /// new subcommand, and the docs cross-check in `build.rs` covers the topic.
-const SUBCOMMAND_TOPICS: [(&str, HelpTopic); 6] = [
+const SUBCOMMAND_TOPICS: [(&str, HelpTopic); 7] = [
     ("lint", HelpTopic::Lint),
+    ("repl", HelpTopic::Repl),
     ("convert", HelpTopic::Convert),
     ("setup", HelpTopic::Setup),
     ("pack", HelpTopic::Pack),
@@ -295,6 +307,12 @@ pub(crate) fn parse_args(args: &[String]) -> Result<Cli> {
                 let (lint, used) = parse_lint(&args[i + 1..])?;
                 i += used;
                 cli.command = Command::Lint(Box::new(lint));
+            }
+            "repl" => {
+                claim(&cli.command, "repl")?;
+                let (repl, used) = parse_repl(&args[i + 1..])?;
+                i += used;
+                cli.command = Command::Repl(repl);
             }
             "setup" => {
                 claim(&cli.command, "setup")?;
@@ -594,6 +612,30 @@ fn parse_lint(rest: &[String]) -> Result<(LintArgs, usize)> {
         anyhow::bail!("--detect-style is only supported with --format json");
     }
     Ok((lint, i))
+}
+
+/// Parse the arguments after `repl`.  Unlike `lint` it takes no files, so an
+/// unknown argument is a typo worth reporting rather than a path to lint.
+fn parse_repl(rest: &[String]) -> Result<(ReplArgs, usize)> {
+    let mut repl = ReplArgs::default();
+    let mut i = 0;
+
+    while i < rest.len() {
+        match rest[i].as_str() {
+            "--profile" => {
+                i += 1;
+                repl.profile = Some(rest.get(i).context("--profile requires a value")?.clone());
+            }
+            // Read by the driver before parse_repl runs; accepted and ignored
+            // here, the same as after lint.
+            "--verbose" | "--debug" => {}
+            other => {
+                anyhow::bail!("unknown repl argument: {other}");
+            }
+        }
+        i += 1;
+    }
+    Ok((repl, i))
 }
 
 /// Parse the arguments after `convert`, which also consumes the rest of the

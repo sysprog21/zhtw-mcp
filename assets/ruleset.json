@@ -4879,7 +4879,7 @@
       "context": "@domain UI。widget；Apple 與 Google tw 介面用「小工具」。「小部件」指小零件時不替換，故以 context_clues 判斷介面用法",
       "english": "widget",
       "source": "cn_ui_menu_widget_terms",
-      "context_clues": ["桌面", "主畫面", "主螢幕", "鎖定畫面", "手機", "iPhone", "iPad", "App", "網頁"]
+      "context_clues": ["桌面", "主畫面", "主螢幕", "鎖定畫面", "手機", "iPhone", "iPad", "App", "app", "APP", "網頁"]
     },
     {
       "from": "小金庫",

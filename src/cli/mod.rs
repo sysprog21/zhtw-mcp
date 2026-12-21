@@ -6,6 +6,7 @@ pub(crate) mod discover;
 pub(crate) mod hook;
 pub(crate) mod lint;
 pub(crate) mod render;
+pub(crate) mod repl;
 
 /// The `--help` texts, extracted from the `<!-- cli:<name> -->` blocks in
 /// docs/cli.md by build.rs.  The docs are the single source of truth, so the

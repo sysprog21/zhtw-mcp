@@ -15,6 +15,7 @@ Usage:
 
 Commands:
   lint <files|-->     Lint files, directories, or stdin for zh-CN wording
+  repl [--profile p]  Lint one typed line at a time, interactively
   convert [files|--]  Convert Simplified Chinese to Traditional and normalize
   setup <host>        Print MCP integration config for an editor/agent host
   pack <subcommand>   Manage rule packs (import|export|validate|list)
@@ -116,6 +117,48 @@ zhtw-mcp lint docs/ --exclude "vendor/**"
 zhtw-mcp lint -- --content-type markdown < input.md
 zhtw-mcp lint -- --content-type markdown-scan-code < input.md  # also lint inside code blocks
 ```
+
+## Interactive REPL
+
+<!-- cli:repl -->
+```text
+zhtw-mcp repl - lint one typed line at a time, interactively
+
+Usage:
+  zhtw-mcp repl [--profile <p>]
+
+Type a line and press Enter to lint it as plain text.  Each finding
+prints as "found -> suggestion"; a clean line prints "ok".  The
+session keeps one scanner alive, so the ruleset loads once.
+
+In-session commands:
+  :help          Show the in-session commands
+  :quit, :exit   Leave (Ctrl-D also works)
+
+Options:
+  --profile <p>  Rule profile: base or strict
+  -h, --help     Show this help
+
+```
+<!-- cli:end -->
+
+```bash
+zhtw-mcp repl
+> 這個軟件的內存不夠
+軟件 -> 軟體
+內存 -> 記憶體
+> 這個軟體的記憶體不夠
+ok
+> :quit
+```
+
+The prompt and banner go to stderr and appear only on a terminal, so piping
+lines in gives one clean answer block per line on stdout. Empty lines are
+skipped. The global `--overrides`, `--pack`, `--packs-dir`, and `--config`
+options apply, and `profile`, `overrides`, and `packs` fall back to
+`.zhtw-mcp.toml` the same way `lint` resolves them, so a sentence checked
+here gets the answer the batch would give it in this project. Running with
+no subcommand still starts the MCP server; `repl` is opt-in.
 
 ### JSON files
 

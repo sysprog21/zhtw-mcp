@@ -165,7 +165,9 @@ fn warn_hooks(reason: &str) {
 /// documentation cannot drift apart.  A missing, extra, or malformed block
 /// fails the build rather than shipping wrong help.
 fn emit_cli_help() {
-    const TOPICS: [&str; 7] = ["global", "lint", "convert", "setup", "pack", "tm", "cache"];
+    const TOPICS: [&str; 8] = [
+        "global", "lint", "repl", "convert", "setup", "pack", "tm", "cache",
+    ];
 
     println!("cargo:rerun-if-changed=docs/cli.md");
     let md = std::fs::read_to_string("docs/cli.md").expect("read docs/cli.md");

@@ -259,6 +259,7 @@ zhtw-mcp lint README.md                 # lint a file
 zhtw-mcp lint file.md --fix             # auto-fix in place
 zhtw-mcp lint file.md --fix --dry-run   # preview fixes
 zhtw-mcp lint file.md --telemetry       # print stderr summary counters
+zhtw-mcp repl                           # lint one typed line at a time
 zhtw-mcp cache clear                    # clear persistent judgment cache
 ```
 

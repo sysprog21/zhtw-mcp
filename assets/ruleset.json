@@ -182,6 +182,14 @@
       "english": "triode"
     },
     {
+      "from": "上下文菜單",
+      "to": ["右鍵選單", "捷徑功能表"],
+      "type": "cross_strait",
+      "context": "@domain UI。context menu；Microsoft tw 文件用「右鍵選單」或「捷徑功能表」，兩者並列故不自動修正 (@seealso 菜單)",
+      "english": "context menu",
+      "source": "cn_ui_menu_widget_terms"
+    },
+    {
       "from": "上升沿觸發",
       "to": ["上緣觸發", "正緣觸發"],
       "type": "cross_strait",
@@ -4865,6 +4873,15 @@
       "english": "portable cassette player"
     },
     {
+      "from": "小部件",
+      "to": ["小工具"],
+      "type": "cross_strait",
+      "context": "@domain UI。widget；Apple 與 Google tw 介面用「小工具」。「小部件」指小零件時不替換，故以 context_clues 判斷介面用法",
+      "english": "widget",
+      "source": "cn_ui_menu_widget_terms",
+      "context_clues": ["桌面", "主畫面", "主螢幕", "鎖定畫面", "手機", "iPhone", "iPad", "App", "app", "APP", "網頁"]
+    },
+    {
       "from": "小金庫",
       "to": ["私房錢"],
       "type": "cross_strait",
@@ -5255,6 +5272,15 @@
       "type": "cross_strait",
       "context": "@domain 程式設計",
       "english": "frame rate"
+    },
+    {
+      "from": "幣種",
+      "to": ["幣別"],
+      "type": "cross_strait",
+      "context": "@domain 金融。tw 銀行匯率與外匯頁面用「幣別」；「外幣種類」「貨幣種類」等的「幣種類」不是此詞",
+      "english": "currency (type)",
+      "source": "cn_ui_menu_widget_terms",
+      "exceptions": ["幣種類"]
     },
     {
       "from": "平板電腦",
@@ -11509,6 +11535,14 @@
       "context_clues": ["點選", "單擊", "按鈕", "下拉", "視窗", "窗口", "工具列", "右鍵"]
     },
     {
+      "from": "菜單欄",
+      "to": ["選單列", "功能表列"],
+      "type": "cross_strait",
+      "context": "@domain UI。menu bar；macOS 用「選單列」，Windows 用「功能表列」 (@seealso 菜單)",
+      "english": "menu bar",
+      "source": "cn_ui_menu_widget_terms"
+    },
+    {
       "from": "菜譜",
       "to": ["食譜"],
       "type": "cross_strait",
@@ -13604,6 +13638,15 @@
       "type": "cross_strait",
       "context": "@domain IT",
       "english": "record (video)"
+    },
+    {
+      "from": "錄屏",
+      "to": ["螢幕錄影"],
+      "type": "cross_strait",
+      "context": "@domain UI。screen recording (@seealso 截屏)",
+      "english": "screen recording",
+      "source": "cn_ui_menu_widget_terms",
+      "exceptions": ["錄屏幕"]
     },
     {
       "from": "錯綜複雜",

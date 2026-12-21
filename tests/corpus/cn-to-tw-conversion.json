@@ -1179,6 +1179,40 @@
           "rule_type": "cross_strait"
         }
       ]
+    },
+    {
+      "id": "cn_ui_menu_widget_terms",
+      "repeat": 1,
+      "input": "把天气小部件拖到桌面，再从菜单栏或上下文菜单开始录屏，汇款时币种选美元。",
+      "scan_text": "把天氣小部件拖到桌面，再從菜單欄或上下文菜單開始錄屏，匯款時幣種選美元。",
+      "expected_fixed": "把天氣小部件拖到桌面，再從菜單欄或上下文菜單開始螢幕錄影，匯款時幣別選美元。",
+      "expected_issues": [
+        {
+          "found": "小部件",
+          "replace": "小工具",
+          "rule_type": "cross_strait"
+        },
+        {
+          "found": "菜單欄",
+          "replace": "選單列",
+          "rule_type": "cross_strait"
+        },
+        {
+          "found": "上下文菜單",
+          "replace": "右鍵選單",
+          "rule_type": "cross_strait"
+        },
+        {
+          "found": "錄屏",
+          "replace": "螢幕錄影",
+          "rule_type": "cross_strait"
+        },
+        {
+          "found": "幣種",
+          "replace": "幣別",
+          "rule_type": "cross_strait"
+        }
+      ]
     }
   ]
 }
